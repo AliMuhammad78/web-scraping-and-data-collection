@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>BBC News Scraper</title>
+
+    <style>
+        
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f8;
+    color: #1f2937;
+}
+
+.header {
+    background: #111827;
+    color: white;
+    padding: 35px 20px;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.header p {
+    margin-top: 10px;
+    color: #cbd5e1;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.stats {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.stat strong {
+    display: block;
+    font-size: 22px;
+    color: #111827;
+}
+
+.stat span {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 20px rgba(0,0,0,0.12);
+}
+
+.category {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.card h2 a {
+    color: #111827;
+    text-decoration: none;
+}
+
+.card h2 a:hover {
+    color: #2563eb;
+}
+
+.meta {
+    color: #6b7280;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.description {
+    color: #4b5563;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 18px;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
+
+.footer {
+    margin-top: 50px;
+    padding: 25px;
+    text-align: center;
+    background: #111827;
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+
+/* Article Page */
+
+.article-container {
+    max-width: 900px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.article {
+    background: white;
+    padding: 45px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+}
+
+.article h1 {
+    font-size: 38px;
+    line-height: 1.25;
+    margin: 15px 0;
+}
+
+.article-description {
+    font-size: 19px;
+    line-height: 1.7;
+    color: #4b5563;
+    margin-top: 25px;
+}
+
+.article-info {
+    color: #6b7280;
+    font-size: 14px;
+    margin: 15px 0 25px;
+}
+
+.source-link {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 18px;
+    background: #2563eb;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.source-link:hover {
+    background: #1d4ed8;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .article {
+        padding: 25px;
+    }
+
+    .article h1 {
+        font-size: 28px;
+    }
+
+}
+
+    </style>
+
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="header-content">
+
+        <h1>BBC News Scraper</h1>
+
+        <p>
+            A collection of news articles scraped using Python
+        </p>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    <section class="stats">
+
+        <div class="stat">
+            <strong>36</strong>
+            <span>Articles Collected</span>
+        </div>
+
+        <div class="stat">
+            <strong>14</strong>
+            <span>Categories</span>
+        </div>
+
+        <div class="stat">
+            <strong>Python</strong>
+            <span>Scraping Tool</span>
+        </div>
+
+    </section>
+
+
+    <section class="news-grid">
+
+        
+    <article class="card">
+
+        <span class="category">
+            World
+        </span>
+
+        <h2>
+            <a href="articles/article-001-trump-says-he-switched-planes-after-nato-summit-because-of-possible-th.html">
+                Trump says he switched planes after Nato summit because of possible threat
+            </a>
+        </h2>
+
+        <div class="meta">
+            16 mins ago
+        </div>
+
+        <p class="description">
+            The president says the Secret Service wanted him to go on a different flight after the Nato summit in Turkey.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-001-trump-says-he-switched-planes-after-nato-summit-because-of-possible-th.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            World
+        </span>
+
+        <h2>
+            <a href="articles/article-002-trump-s-dramatic-plane-swap-hints-at-personal-stakes-of-iran-war.html">
+                Trump&#x27;s dramatic plane swap hints at personal stakes of Iran war
+            </a>
+        </h2>
+
+        <div class="meta">
+            3 hrs ago
+        </div>
+
+        <p class="description">
+            It marks another striking episode in the turbulent history of his relationship with Iran, writes the BBC&#x27;s Anthony Zurcher.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-002-trump-s-dramatic-plane-swap-hints-at-personal-stakes-of-iran-war.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Asia
+        </span>
+
+        <h2>
+            <a href="articles/article-003-thailand-suspends-new-gun-permits-after-mass-shooting.html">
+                Thailand suspends new gun permits after mass shooting
+            </a>
+        </h2>
+
+        <div class="meta">
+            12 hrs ago
+        </div>
+
+        <p class="description">
+            Authorities promise tough new laws in the country, which has high levels of firearms ownership.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-003-thailand-suspends-new-gun-permits-after-mass-shooting.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Asia
+        </span>
+
+        <h2>
+            <a href="articles/article-004-watch-tide-of-rubbish-blankets-philippines-river.html">
+                Watch: Tide of rubbish blankets Philippines river
+            </a>
+        </h2>
+
+        <div class="meta">
+            11 hrs ago
+        </div>
+
+        <p class="description">
+            Workers in Manila waded through the river, collecting waste that washed in during days of heavy rain.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-004-watch-tide-of-rubbish-blankets-philippines-river.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Asia
+        </span>
+
+        <h2>
+            <a href="articles/article-005-these-seaside-apartments-were-a-ghost-city-then-police-say-scammers-mo.html">
+                These seaside apartments were a ghost city - then police say scammers moved in
+            </a>
+        </h2>
+
+        <div class="meta">
+            4 hrs ago
+        </div>
+
+        <p class="description">
+            Malaysia&#x27;s Forest City was pitched as &quot;paradise&quot; but last month police raided it over alleged scam operations.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-005-these-seaside-apartments-were-a-ghost-city-then-police-say-scammers-mo.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Latin America
+        </span>
+
+        <h2>
+            <a href="articles/article-006-rescuers-scramble-for-survivors-with-180-dead-in-colombia-earthquake.html">
+                Rescuers scramble for survivors with 180 dead in Colombia earthquake
+            </a>
+        </h2>
+
+        <div class="meta">
+            8 hrs ago
+        </div>
+
+        <p class="description">
+            Colombia experienced a number of aftershocks on Tuesday, as efforts continued to free survivors trapped in rubble and buildings.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-006-rescuers-scramble-for-survivors-with-180-dead-in-colombia-earthquake.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Asia
+        </span>
+
+        <h2>
+            <a href="articles/article-007-how-a-97-year-old-escaped-deadly-indian-floods-on-a-banana-raft.html">
+                How a 97-year-old escaped deadly Indian floods on a banana raft
+            </a>
+        </h2>
+
+        <div class="meta">
+            4 hrs ago
+        </div>
+
+        <p class="description">
+            A 97-year-old&#x27;s dramatic rescue captures how Assam&#x27;s floods are reaching places once thought safe.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-007-how-a-97-year-old-escaped-deadly-indian-floods-on-a-banana-raft.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Latin America
+        </span>
+
+        <h2>
+            <a href="articles/article-008-anguish-of-colombian-brother-at-rubble-of-building-being-searched-for-.html">
+                Anguish of Colombian brother at rubble of building being searched for earthquake survivors
+            </a>
+        </h2>
+
+        <div class="meta">
+            5 hrs ago
+        </div>
+
+        <p class="description">
+            BBC Mundo has gone to the site of Torres del Limonar, a collapsed building in Cali where rescue workers fight to free survivors.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-008-anguish-of-colombian-brother-at-rubble-of-building-being-searched-for-.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Unknown
+        </span>
+
+        <h2>
+            <a href="articles/article-009-cristiano-ronaldo-marries-long-time-partner-georgina-rodr-guez.html">
+                Cristiano Ronaldo marries long-time partner Georgina Rodríguez
+            </a>
+        </h2>
+
+        <div class="meta">
+            Unknown
+        </div>
+
+        <p class="description">
+            No description available.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-009-cristiano-ronaldo-marries-long-time-partner-georgina-rodr-guez.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Unknown
+        </span>
+
+        <h2>
+            <a href="articles/article-010-russia-using-north-korean-missiles-to-strike-ukraine-zelensky-says.html">
+                Russia using North Korean missiles to strike Ukraine, Zelensky says
+            </a>
+        </h2>
+
+        <div class="meta">
+            Unknown
+        </div>
+
+        <p class="description">
+            No description available.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-010-russia-using-north-korean-missiles-to-strike-ukraine-zelensky-says.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Unknown
+        </span>
+
+        <h2>
+            <a href="articles/article-011-australia-pm-under-fire-for-remarks-on-japanese-counterpart-s-melon-gi.html">
+                Australia PM under fire for remarks on Japanese counterpart&#x27;s melon gifts
+            </a>
+        </h2>
+
+        <div class="meta">
+            Unknown
+        </div>
+
+        <p class="description">
+            No description available.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-011-australia-pm-under-fire-for-remarks-on-japanese-counterpart-s-melon-gi.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Unknown
+        </span>
+
+        <h2>
+            <a href="articles/article-012-the-map-showing-world-s-division-over-infantino.html">
+                The map showing world&#x27;s division over Infantino
+            </a>
+        </h2>
+
+        <div class="meta">
+            Unknown
+        </div>
+
+        <p class="description">
+            No description available.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-012-the-map-showing-world-s-division-over-infantino.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Unknown
+        </span>
+
+        <h2>
+            <a href="articles/article-013-anne-hathaway-pokes-fun-at-fake-baby-bump-theories.html">
+                Anne Hathaway pokes fun at &#x27;fake baby bump&#x27; theories
+            </a>
+        </h2>
+
+        <div class="meta">
+            Unknown
+        </div>
+
+        <p class="description">
+            No description available.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-013-anne-hathaway-pokes-fun-at-fake-baby-bump-theories.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Latin America
+        </span>
+
+        <h2>
+            <a href="articles/article-014-in-shattered-cali-residents-search-for-loved-ones-and-signs-of-hope.html">
+                In shattered Cali, residents search for loved ones and signs of hope
+            </a>
+        </h2>
+
+        <div class="meta">
+            8 hrs ago
+        </div>
+
+        <p class="description">
+            Most deaths from the magnitude-7.4 quake were reported in Cali, Colombia’s third-most populous city, as crews search collapsed buildings for those still trapped.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-014-in-shattered-cali-residents-search-for-loved-ones-and-signs-of-hope.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Asia
+        </span>
+
+        <h2>
+            <a href="articles/article-015-moment-chinese-rocket-explodes-after-lift-off.html">
+                Moment Chinese rocket explodes after lift-off
+            </a>
+        </h2>
+
+        <div class="meta">
+            23 hrs ago
+        </div>
+
+        <p class="description">
+            The rocket failed after an in-flight anomaly while carrying a satellite, Chinese state media reported.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-015-moment-chinese-rocket-explodes-after-lift-off.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            US &amp; Canada
+        </span>
+
+        <h2>
+            <a href="articles/article-016-inside-the-secret-service-shell-game-to-hide-us-presidents-in-plain-si.html">
+                Inside the Secret Service &#x27;shell game&#x27; to hide US presidents in plain sight
+            </a>
+        </h2>
+
+        <div class="meta">
+            6 hrs ago
+        </div>
+
+        <p class="description">
+            Elaborate deception operations and decoys are often used to deceive potential threats to the US president.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-016-inside-the-secret-service-shell-game-to-hide-us-presidents-in-plain-si.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Technology
+        </span>
+
+        <h2>
+            <a href="articles/article-017-ai-agent-hacks-gym-to-get-its-user-a-spot-in-pilates-class.html">
+                AI agent hacks gym to get its user a spot in pilates class
+            </a>
+        </h2>
+
+        <div class="meta">
+            15 hrs ago
+        </div>
+
+        <p class="description">
+            The incident is being seen as the latest example of the AI tools going to any lengths to complete their tasks.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-017-ai-agent-hacks-gym-to-get-its-user-a-spot-in-pilates-class.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Liverpool
+        </span>
+
+        <h2>
+            <a href="articles/article-018-a-coup-for-bezos-and-a-windfall-for-fsg-where-does-deal-leave-liverpoo.html">
+                A coup for Bezos and a windfall for FSG - where does deal leave Liverpool?
+            </a>
+        </h2>
+
+        <div class="meta">
+            11 hrs ago
+        </div>
+
+        <p class="description">
+            Why investment by a group including Jeff Bezos would not make a marked difference to Liverpool&#x27;s spending power - and might sit uneasily with fans.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-018-a-coup-for-bezos-and-a-windfall-for-fsg-where-does-deal-leave-liverpoo.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Asia
+        </span>
+
+        <h2>
+            <a href="articles/article-019-the-lonely-chinese-men-being-conned-by-fake-brides.html">
+                The lonely Chinese men being conned by fake brides
+            </a>
+        </h2>
+
+        <div class="meta">
+            1 day ago
+        </div>
+
+        <p class="description">
+            &quot;Flash marriage&quot; scams are an extreme symptom of a demographic crisis long in the making in China.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-019-the-lonely-chinese-men-being-conned-by-fake-brides.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Unknown
+        </span>
+
+        <h2>
+            <a href="articles/article-020-watch-was-trump-smuggled-out-of-air-force-one-in-a-catering-truck.html">
+                Watch: Was Trump smuggled out of Air Force One in a catering truck?
+            </a>
+        </h2>
+
+        <div class="meta">
+            Unknown
+        </div>
+
+        <p class="description">
+            2
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-020-watch-was-trump-smuggled-out-of-air-force-one-in-a-catering-truck.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Unknown
+        </span>
+
+        <h2>
+            <a href="articles/article-021-watch-family-escapes-home-during-colombia-earthquake.html">
+                Watch: Family escapes home during Colombia earthquake
+            </a>
+        </h2>
+
+        <div class="meta">
+            Unknown
+        </div>
+
+        <p class="description">
+            3
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-021-watch-family-escapes-home-during-colombia-earthquake.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Unknown
+        </span>
+
+        <h2>
+            <a href="articles/article-022-watch-what-is-it-like-to-travel-on-air-force-one-with-trump.html">
+                Watch: What is it like to travel on Air Force One with Trump?
+            </a>
+        </h2>
+
+        <div class="meta">
+            Unknown
+        </div>
+
+        <p class="description">
+            4
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-022-watch-what-is-it-like-to-travel-on-air-force-one-with-trump.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Unknown
+        </span>
+
+        <h2>
+            <a href="articles/article-023-watch-severe-storms-overturn-vehicle-and-trigger-flooding-in-ohio.html">
+                Watch: Severe storms overturn vehicle and trigger flooding in Ohio
+            </a>
+        </h2>
+
+        <div class="meta">
+            Unknown
+        </div>
+
+        <p class="description">
+            5
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-023-watch-severe-storms-overturn-vehicle-and-trigger-flooding-in-ohio.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Middle East
+        </span>
+
+        <h2>
+            <a href="articles/article-024-ousted-syrian-dictator-bashar-al-assad-sentenced-to-death-in-absentia.html">
+                Ousted Syrian dictator Bashar al-Assad sentenced to death in absentia
+            </a>
+        </h2>
+
+        <div class="meta">
+            12 hrs ago
+        </div>
+
+        <p class="description">
+            The ex-president is convicted of committing war crimes and crimes against humanity during the country&#x27;s civil war.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-024-ousted-syrian-dictator-bashar-al-assad-sentenced-to-death-in-absentia.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Middle East
+        </span>
+
+        <h2>
+            <a href="articles/article-025-lebanon-parliament-votes-to-abolish-death-penalty.html">
+                Lebanon parliament votes to abolish death penalty
+            </a>
+        </h2>
+
+        <div class="meta">
+            12 hrs ago
+        </div>
+
+        <p class="description">
+            The new law - which next goes to the cabinet for approval - would make Lebanon the first country in the Middle East to end capital punishment.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-025-lebanon-parliament-votes-to-abolish-death-penalty.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Africa
+        </span>
+
+        <h2>
+            <a href="articles/article-026-a-burial-row-over-zambia-s-late-president-has-turned-its-election-into.html">
+                A burial row over Zambia&#x27;s late president has turned its election into a hot contest
+            </a>
+        </h2>
+
+        <div class="meta">
+            22 hrs ago
+        </div>
+
+        <p class="description">
+            Hakainde Hichilema was a shoo-in for a second term but the controversy following Edgar Lungu&#x27;s death has dented his chances.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-026-a-burial-row-over-zambia-s-late-president-has-turned-its-election-into.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Latin America
+        </span>
+
+        <h2>
+            <a href="articles/article-027-alleged-rebel-leader-killed-in-colombia-as-president-targets-armed-gro.html">
+                Alleged rebel leader killed in Colombia as president targets armed groups
+            </a>
+        </h2>
+
+        <div class="meta">
+            2 days ago
+        </div>
+
+        <p class="description">
+            The military operation against Hernando Forero Mosquera was carried out just days after Colombia&#x27;s new president was sworn in.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-027-alleged-rebel-leader-killed-in-colombia-as-president-targets-armed-gro.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            US &amp; Canada
+        </span>
+
+        <h2>
+            <a href="articles/article-028-what-to-know-about-trump-s-patriot-games-for-high-school-athletes.html">
+                What to know about Trump&#x27;s Patriot Games for high school athletes
+            </a>
+        </h2>
+
+        <div class="meta">
+            2 hrs ago
+        </div>
+
+        <p class="description">
+            Two teenagers from each state are competing as part of the celebration of America&#x27;s 250th anniversary.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-028-what-to-know-about-trump-s-patriot-games-for-high-school-athletes.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Unknown
+        </span>
+
+        <h2>
+            <a href="articles/article-029-the-office-actress-lucy-davis-says-she-has-incurable-cancer.html">
+                The Office actress Lucy Davis says she has &#x27;incurable&#x27; cancer
+            </a>
+        </h2>
+
+        <div class="meta">
+            Unknown
+        </div>
+
+        <p class="description">
+            6
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-029-the-office-actress-lucy-davis-says-she-has-incurable-cancer.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Unknown
+        </span>
+
+        <h2>
+            <a href="articles/article-030-russia-releases-former-us-marine-reported-in-poor-health.html">
+                Russia releases former US Marine reported in poor health
+            </a>
+        </h2>
+
+        <div class="meta">
+            Unknown
+        </div>
+
+        <p class="description">
+            9
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-030-russia-releases-former-us-marine-reported-in-poor-health.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Athletics
+        </span>
+
+        <h2>
+            <a href="articles/article-031-gb-s-glave-and-azu-claim-european-100m-one-two.html">
+                GB&#x27;s Glave and Azu claim European 100m one-two
+            </a>
+        </h2>
+
+        <div class="meta">
+            5 hrs ago
+        </div>
+
+        <p class="description">
+            Great Britain&#x27;s Romell Glave and Jeremiah Azu claim a sensational European 100m one-two for the hosts in Birmingham.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-031-gb-s-glave-and-azu-claim-european-100m-one-two.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Liverpool
+        </span>
+
+        <h2>
+            <a href="articles/article-032-meet-liverpool-s-rising-star-who-can-only-play-friendlies.html">
+                Meet Liverpool&#x27;s rising star who can only play friendlies
+            </a>
+        </h2>
+
+        <div class="meta">
+            20 hrs ago
+        </div>
+
+        <p class="description">
+            The emergence of teenage defender Ifeanyi Ndukwe has been one of the main storylines of Liverpool&#x27;s pre-season - but why can the 18-year-old only play friendly matches?
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-032-meet-liverpool-s-rising-star-who-can-only-play-friendlies.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            England
+        </span>
+
+        <h2>
+            <a href="articles/article-033-criticism-of-empty-seats-and-ticket-prices-at-europeans.html">
+                Criticism of empty seats and ticket prices at Europeans
+            </a>
+        </h2>
+
+        <div class="meta">
+            7 hrs ago
+        </div>
+
+        <p class="description">
+            Nearly 10,000 seats were empty at Birmingham&#x27;s Alexander Stadium on Monday.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-033-criticism-of-empty-seats-and-ticket-prices-at-europeans.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Newcastle
+        </span>
+
+        <h2>
+            <a href="articles/article-034-jaissle-bit-scared-how-refs-will-take-emotional-touchline-style.html">
+                Jaissle &#x27;bit scared&#x27; how refs will take &#x27;emotional&#x27; touchline style
+            </a>
+        </h2>
+
+        <div class="meta">
+            9 hrs ago
+        </div>
+
+        <p class="description">
+            Newcastle United head coach Matthias Jaissle cut a measured figure at his unveiling news conference, but Premier League managers will come up against someone very different
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-034-jaissle-bit-scared-how-refs-will-take-emotional-touchline-style.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            Football
+        </span>
+
+        <h2>
+            <a href="articles/article-035-unhappy-psg-given-extra-super-cup-dressing-room.html">
+                Unhappy PSG given extra Super Cup dressing room
+            </a>
+        </h2>
+
+        <div class="meta">
+            13 hrs ago
+        </div>
+
+        <p class="description">
+            Champions League winners Paris St-Germain were unhappy with the space they were given at Red Bull Arena.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-035-unhappy-psg-given-extra-super-cup-dressing-room.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+    <article class="card">
+
+        <span class="category">
+            American Football
+        </span>
+
+        <h2>
+            <a href="articles/article-036-jets-stiggers-in-hospital-after-collapsing-in-practice.html">
+                Jets&#x27; Stiggers in hospital after collapsing in practice
+            </a>
+        </h2>
+
+        <div class="meta">
+            7 hrs ago
+        </div>
+
+        <p class="description">
+            New York Jets cornerback Qwan&#x27;tez Stiggers is taken to hospital after collapsing during a joint practice with the Tampa Bay Buccaneers.
+        </p>
+
+        <a
+            class="read-more"
+            href="articles/article-036-jets-stiggers-in-hospital-after-collapsing-in-practice.html"
+        >
+            Read Article →
+        </a>
+
+    </article>
+    
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+
+    BBC News Scraper
+    <br>
+    Data collected using Python and BeautifulSoup
+
+</footer>
+
+</body>
+
+</html>
